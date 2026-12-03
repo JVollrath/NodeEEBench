@@ -146,7 +146,7 @@ void adc_init() {
 void setup() {
   // put your setup code here, to run once:
   for (int i = 0; i < 1024; i++) {
-    lookup10[i] = i*4;
+    lookup10[i] = i*16;             // 256 lookup values
   }
  // initialize serial communication at 115200
  Serial.begin(115200);         // 230400 possible ??  57600
@@ -536,7 +536,7 @@ void loop() {
     if (inChar == 'O') { expChar = 9; posChar = 0; } // cmd 'O' set block size
     if (inChar == 'T') { expChar = 21; posChar = 0; } // cmd 'T' triangle
     if (inChar == 'S') { expChar = 25; posChar = 0; } // cmd 'S' sine
-    if (inChar == 'R') { expChar = 1024*4 + 1; posChar = 0; } // cmd 'R' lookup table
+    if (inChar == 'R') { expChar = 256*4 + 1; posChar = 0; } // cmd 'R' lookup table
     if (inChar == 'P') { expChar = 33; posChar = 0; } // cmd 'P' power 32 values
     
     if (expChar > 0 ) {                              // gather command string
@@ -595,6 +595,10 @@ void loop() {
         }
         if (myData[0] == 'X') {
           awgMode = 0;
+          // put your setup code here, to run once:
+          for (int i = 0; i < 1024; i++) {
+             lookup10[i] = i*16;             // 256 lookup values
+          }
         }
         Serial.println(((String)myData).substring(0,60));  // limited check
         posChar = 0; expChar = 0;
@@ -631,10 +635,11 @@ void loop() {
   
   writeDAC(awgZ);                  // Write PMOD DA2
   
-  sine8 = awgZ >> 4; // lookup10[awgZ >> 4];
+  sine8 = lookup10[awgZ >> 4] >> 4; // lookup10[awgZ >> 4];
+  // sine8 = awgZ >> 4;
   digWrite(sine8);                  // 8 Bit R2R
   
-  // sine12 = lookup10[awgZ >> 2] + (awgZ % 4); // preserve lower bits
+  // sine12 = lookup10[awgZ >> 4] + (awgZ % 16); // preserve lower bits 12 bit 256 lookup
   // r2rWrite(sine12);
 
   bufVal[bufIndex] = awgZ;         // write val in bufVal as AWG1

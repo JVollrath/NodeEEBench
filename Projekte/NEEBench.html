@@ -113,7 +113,7 @@ td.top {vertical-align: top;}
 
 <!---------------------- Configuration ------------------------------------------->
 <div id="tab0" class="tabX" style="display:block">
-  <h2> Configuration (Version: NodeEEBenchV20260817)</h2>
+  <h2> Configuration (Version: NodeEEBenchV20261103)</h2>
   <br>
   <table>
   <tr>
@@ -913,7 +913,7 @@ function selectBoard() {
     document.getElementById("timeSampling").value = valueToUnit(430E-6) + "s"; // 2025.7.24 Latest version
     document.getElementById("AWG1tsVal").value = valueToUnit(430E-6) + "s";
     document.getElementById("oBufVal").value = 512; // Arduino.ino bufVal[2048*5]
-    document.getElementById("lBufVal").value = 1024; // lookup10
+    document.getElementById("lBufVal").value = 256; // lookup10
 	}
 }
 
@@ -3209,6 +3209,7 @@ function ramp() {
     var stepCode = Math.trunc(parseInt(document.getElementById("codesStep").value));  // number of code values
     if (stepCode <= 0) { stepCode = 1; }
     var startCode = parseInt(document.getElementById("codesStart").value);  // Start of code values + offsetStart for looping
+    var endCode1 = Math.trunc(parseInt(document.getElementById("codesEnd").value)) ;  // End of code values
     var oscObjAvg = [];
     var codeAWGNow = oscObj[0].codeAWG; 
 	oscObjAvg[0] = { 
@@ -3227,7 +3228,7 @@ function ramp() {
 		   oscObjAvg[nAvg].n += 1;		   
 		} else {  // new next code value created
           // only if valid range (there can be invalid codes for end of range of ramp)		
-		  if ( (oscObj[j].codeAWG - startCode) % stepCode == 0) { // not tested yet!!
+		  // if (  oscObj[j].codeAWG + stepCode < endCode1) { // not tested yet!!
 		   var pointX = {
 	         codeAWG : oscObj[j].codeAWG,
 	         codeOSC : oscObj[j].codeOSC,
@@ -3238,7 +3239,7 @@ function ramp() {
 		   codeAWGNow = oscObj[j].codeAWG;
 		   oscObjAvg.push(pointX);
 		   nAvg = nAvg + 1;
-		  } 
+		  // } 
 		}
 	}
 	nrCodes = oscObjAvg.length; // Number of unique codes
