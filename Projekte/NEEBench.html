@@ -105,13 +105,13 @@ td.top {vertical-align: top;}
 	<td class="tb" onclick="tabAct(7)">&nbsp;&nbsp;Settling&nbsp;Time&nbsp;&nbsp;</td>
 	<td class="tb" onclick="tabAct(8)">&nbsp;&nbsp;Power&nbsp;Supply&nbsp;&nbsp;</td>
 	<td class="tb" onclick="tabAct(9)">&nbsp;&nbsp;Bodeplot&nbsp;&nbsp;</td>
-	<td class="tb" onclick="tabAct(10)">&nbsp;&nbsp;Digital&nbsp;I/O&nbsp;&nbsp;</td>
+	<td class="tb" onclick="tabAct(10)">&nbsp;&nbsp;Digital&nbsp;IO&nbsp;&nbsp;</td>
 	<td class="tb" onclick="tabAct(11)">&nbsp;&nbsp;Applications&nbsp;&nbsp;</td>
 	<td class="tb" onclick="tabAct(12)">&nbsp;&nbsp;Test Flow&nbsp;&nbsp;</td>
 	<td class="tbr"> &nbsp; &nbsp; </td></tr>
 </table>
 
-<!---------------------- Configuration ------------------------------------------->
+<!---------------------- !Configuration ------------------------------------------->
 <div id="tab0" class="tabX" style="display:block">
   <h2> Configuration (Version: NodeEEBenchV20261103)</h2>
   <br>
@@ -261,7 +261,7 @@ td.top {vertical-align: top;}
  
 </div>
 
-<!---------------------- Arbitrary Waveform Generator 1 ------------------------------------------->
+<!---------------------- !AWG !Arbitrary Waveform Generator 1 ------------------------------------------->
 <div id="tab1" class="tabX" style="display:none">
   <h2> Arbitrary Waveform Generator 1</h2>
  <table >
@@ -371,7 +371,7 @@ Make change from V to code possible<br>
 Number of periods per 64k? samples instead of frequency<br>
 </div>
 
-<!---------------------- Oscilloscope ------------------------------------------->
+<!---------------------- !Oscilloscope ------------------------------------------->
 <div id="tab2" class="tabX" style="display:none">
   <h2> Oscilloscope</h2>
  <table class="bx">
@@ -536,7 +536,7 @@ Math function, Fit function<br>
 <div id="data" style="display:block"></div>
 </div>
 
-<!---------------------- FFT --------------------------------------------------------->
+<!---------------------- !FFT --------------------------------------------------------->
 <div id="tab3" class="tabX" style="display:none">
 <h2>FFT</h2>
  <table class="bx">
@@ -569,7 +569,7 @@ Math function, Fit function<br>
 </div>
 </div>
 
-<!---------------------- Histogram --------------------------------------------------------->
+<!---------------------- !Histogram --------------------------------------------------------->
 <div id="tab4" class="tabX" style="display:none">
 <h2>Histogram</h2>
  <table class="bx">
@@ -597,7 +597,7 @@ Math function, Fit function<br>
 
 </div>
 
-<!---------------------- INL, DNL DAC --------------------------------------------------------->
+<!---------------------- ! Ramp !INL, !DNL DAC ADC-------------------------------------------------------->
 <div id="tab5" class="tabX" style="display:none">
 <h2>Ramp Test INL and DNL</h2>
 <br>
@@ -659,7 +659,7 @@ Arduino has 12 bit cyclic R2R 3.3 V DAC and 1024 lookup table.<br>
 <hr>
 </div>
 
-<!---------------------- Lookup Table --------------------------------------------------------->
+<!---------------------- !Lookup Table --------------------------------------------------------->
 <div id="tab6" class="tabX" style="display:none">
 <h2>Lookup Table</h2>
 <br> 
@@ -706,10 +706,43 @@ separated values in the text input field.<br>
 </div>
 
 <div id="tab10" class="tabX" style="display:none">
-<h2>Digital I/O</h2>
+<!------------ !Digital ------------->
+<h2>Digital IO</h2>
+<br>
+Arduino functionality planned (112026)<br>
+<br>
+<!-----------
+<select name="digIO" id="digIO" onclick="sendIO()">
+       <option value="1" selected> 8-Bit R2R DAC</option>
+       <option value="2"> 12-Bit Serial C DAC </option>
+       <option value="3"> 12-Bit Cyclic R2R DAC </option>
+	  </select><br>
+<br>
+---->
+<a href="" class="blue">8-Bit R2R DAC</a><br>
+Arduino 0..6,13 digital outputs for R2R<br>
+<br>
+<a href="" class="blue">12-Bit Serial C DAC</a><br>
+Arduino DAC_INH 0, DAC_C12 1, DAC_DX 2, DAC C3 3<br>
+<br>
+<a href="" class="blue">12-Bit Cyclic R2R DAC</a><br>
+Arduino 0..3 Data lines, C 4, B 5, A 6 <br>
+<br>
+<a href="" class="blue">12-Bit Cyclic interpolating R/C DAC</a><br>
+<br>
+<a href="" class="blue">12-Bit Cyclic interpolating R/C SAR</a><br>
+<br>
+<a href="" class="blue">12-Bit regular/folding Pipeline ADC</a><br>
+<br>
+<a href="" class="blue">12-Bit cyclic R string DAC</a><br>
+<br>
+<a href="" class="blue">12-Bit cyclic R string SAR</a><br>
+<br>
+"I" Command (6 Bytes, 12 Hex digits): &lt;SPI&gt;,&lt;I2C&gt;,&lt;IO1&gt;,&lt;IO0&gt;,&lt;CLK1&gt;,&lt;CLK0&gt;<br>
+I001122334455<br>
 </div>
 
-<!------ Application ----------------->
+<!------ !Application ----------------->
 <div id="tab11" class="tabX" style="display:none">
 <h2>Applications</h2>
 
@@ -724,7 +757,7 @@ Microprocessors<br>
 Digital signal processing and control loops<br>
 </div>
 
-<!------ Test Flow ----------------->
+<!------ !Test !Flow ----------------->
 <div id="tab12" class="tabX" style="display:none">
 <h2>Test Flow</h2>
 
@@ -800,7 +833,9 @@ End of Loop: eloop<br>
 </div>
 
 <script>
-
+//-------------------------------------------------------------------------
+//     !Javascript
+//-------------------------------------------------------------------------
  var srcX = ["AWG","OSC4", "OSC3","OSC2","OSC1"];
  var dataOSC = [];  // expecting 512 times 5 data points
  var dataIndex = 1;
@@ -1333,7 +1368,7 @@ function nearestPrime(num) {
 
 
 //----------------------------------------------------------------------------------//
-//-------------------- AWG   -------------------------------------------------------//
+//-------------------- !AWG   -------------------------------------------------------//
 //----------------------------------------------------------------------------------//
 function genCmdAWG() {  // generate serial command
   var cmd = "";
@@ -1565,7 +1600,7 @@ function plotAWG() {
 // window.addEventListener("load",Inputsignal ());
 
 //----------------------------------------------------------------------------------//
-//-------------------- Oscilloscope    ---------------------------------------------//
+//-------------------- !Oscilloscope    ---------------------------------------------//
 //----------------------------------------------------------------------------------//
 var mouseX = 0;
 
@@ -2032,7 +2067,10 @@ function drawGrid(id) {
 window.addEventListener("load",drawGrid('OSC'));
 window.addEventListener("load",drawGrid('fftChart'));
 
-//  
+//------------------------------------------------------------------------------------
+//  !Cursor Oscilloscope
+//------------------------------------------------------------------------------------
+
  var currCon = 0;      // current Position of acquisition there the curve starts and ends
  var currUnit = 1;     // Unit voltage or code
  var dataMax = 512;
@@ -2610,7 +2648,7 @@ function generateData() {
 }
 
 //-------------------------------------------------------------------------
-//   Simulate AWG
+//   !Simulate AWG
 //-------------------------------------------------------------------------
 
 function genAWGData() {
@@ -2736,7 +2774,7 @@ document.getElementById("off" + channels[j].name +"Val").value =
 }
 
 //----------------------------------------------------------------------------------//
-//-------------------- FFT ---------------------------------------------------------//
+//-------------------- !FFT ---------------------------------------------------------//
 // based on ADCharacteristic.html --------------------------------------------------//
 //----------------------------------------------------------------------------------//
 	    function nextPwrOf2(n) {
@@ -2965,7 +3003,7 @@ function generateFFT() {
 }
 
 //----------------------------------------------------------------------------------//
-//-------------------- Histogram ---------------------------------------------//
+//-------------------- !Histogram ---------------------------------------------//
 //----------------------------------------------------------------------------------//
 var histo = [];
 
@@ -3046,7 +3084,7 @@ function generateHisto(){
 window.addEventListener("load",generateData());
 
 //----------------------------------------------------------------------------------//
-//-------------------- Ramp Test INL and DNL ---------------------------------------//
+//-------------------- !Ramp Test INL and DNL ---------------------------------------//
 //----------------------------------------------------------------------------------//
 
 var finshed = true;
@@ -3068,12 +3106,16 @@ function generateRamp() { // start Ramp
   if (stepCode <= 0) { stepCode = 1; }
   startCode = parseInt(document.getElementById("codesStart").value);  // Start of code values + offsetStart for looping
   var endCode = Math.trunc(parseInt(document.getElementById("codesEnd").value)) ;  // End of code values
+  endCode = startCode + Math.trunc((endCode-startCode) / stepCode) * stepCode;
+  document.getElementById("codesEnd").value = endCode;
   var avgCode = Math.trunc(parseInt(document.getElementById("codesAvg").value)) ;  // End of code values
   oBuf = document.getElementById("oBufVal").value;
   // alert(oBuf);
   // Check how many points necessary > 4k?
   runs = Math.trunc(((endCode - startCode)/stepCode) * 4 / oBuf * avgCode) * 2 + 1;  // How many obuf blocks 4 samples each 
   offsetStep = Math.trunc( Math.trunc((endCode - startCode)/runs) / stepCode / 2 ) * stepCode;  // Next step for startCode
+  // make sure evennumber of steps in offsetStep
+  if ( Math.trunc(offsetStep/stepCode) % 2 == 1 ) { offsetStep = offsetStep - stepCode; }// !check
   // alert(startCode + "," + endCode + "," + stepCode + "," + oBuf + "," + runs + "," + offsetStep);
   runs = Math.ceil((endCode - startCode) / offsetStep ) + 1;
   
@@ -3095,7 +3137,7 @@ function generateRampX() {
   var endCode1 = Math.trunc(parseInt(document.getElementById("codesEnd").value)) ;  // End of code values
   if (endCode > endCode1) endCode = endCode1;
   
-    // Configure oscilloscope with highest sample rate and 8k buffer
+    // Configure oscilloscope with highest sample rate and oBuf buffer
     document.getElementById("dataMax").value = oBuf;
     cmdText ="O" + decToHex(oBuf,4) + "0001"; // every sample         
     // sendCmd "O"
